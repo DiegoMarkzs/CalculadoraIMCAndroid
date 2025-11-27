@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!-- Título -->
+    <TextView
+        android:id="@+id/txtTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Calculadora IMC"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Idade -->
+    <TextView
+        android:id="@+id/txtIdadeLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Idade:"
+        android:textSize="16sp"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintTop_toBottomOf="@id/txtTitulo"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Peso -->
+    <EditText
+        android:id="@+id/inputIdade"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:inputType="number"
+        app:layout_constraintStart_toEndOf="@id/txtIdadeLabel"
+        app:layout_constraintTop_toTopOf="@id/txtIdadeLabel" />
+
+    <TextView
+        android:id="@+id/txtPesoLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Peso (kg):"
+        android:textSize="16sp"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintTop_toBottomOf="@id/txtIdadeLabel"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <EditText
+        android:id="@+id/inputPeso"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:inputType="numberDecimal"
+        android:layout_marginStart="16dp"
+        app:layout_constraintTop_toTopOf="@id/txtPesoLabel"
+        app:layout_constraintStart_toEndOf="@id/txtPesoLabel"/>
+
+    <!-- Altura -->
+    <TextView
+        android:id="@+id/txtAlturaLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Altura (cm):"
+        android:textSize="16sp"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintTop_toBottomOf="@id/txtPesoLabel"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <EditText
+        android:id="@+id/inputAltura"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:inputType="numberDecimal"
+        android:layout_marginStart="16dp"
+        app:layout_constraintTop_toTopOf="@id/txtAlturaLabel"
+        app:layout_constraintStart_toEndOf="@id/txtAlturaLabel"/>
+
+    <!-- Sexo -->
+    <RadioGroup
+        android:id="@+id/grupoSexo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/txtAlturaLabel"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <RadioButton
+            android:id="@+id/radioHomem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Homem" />
+
+        <RadioButton
+            android:id="@+id/radioMulher"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mulher"
+            android:layout_marginStart="24dp"/>
+    </RadioGroup>
+    <!-- Botão -->
+
+    <!-- Barra IMC -->
+
+    <!-- Indicador IMC -->
+
+    <Button
+        android:id="@+id/btnEnviar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enviar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.386" />
+
+    <View
+        android:id="@+id/barraIMC"
+        android:layout_width="0dp"
+        android:layout_height="12dp"
+        android:background="#CCCCCC"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/btnEnviar"
+        app:layout_constraintVertical_bias="0.208" />
+
+    <View
+        android:id="@+id/indicadorIMC"
+        android:layout_width="8dp"
+        android:layout_height="20dp"
+        android:background="@android:color/holo_green_dark"
+        app:layout_constraintTop_toTopOf="@id/barraIMC"
+        app:layout_constraintBottom_toBottomOf="@id/barraIMC"
+        app:layout_constraintStart_toStartOf="@id/barraIMC"/>
+
+    <!-- Resultado -->
+    <TextView
+        android:id="@+id/txtResultado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Resultado aparecerá aqui"
+        android:textSize="18sp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/barraIMC"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Imagem -->
+    <ImageView
+        android:id="@+id/imgResultado"
+        android:layout_width="238dp"
+        android:layout_height="260dp"
+        android:layout_marginTop="16dp"
+        android:scaleType="fitCenter"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtResultado" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
